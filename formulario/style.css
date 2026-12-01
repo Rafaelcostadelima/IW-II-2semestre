@@ -1,0 +1,126 @@
+/* Reset básico para o navegador não bagunçar os tamanhos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fundo clarinho e suave, centralizando o cartão no meio da tela */
+body {
+    background-color: #f4f6f9;
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* O cartão branco onde fica o formulário */
+.formulario {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+/* Título principal */
+.formulario h1 {
+    font-size: 1.8rem;
+    color: #1e293b;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+/* Subtítulo (o display: block faz ele respeitar o espaçamento certinho) */
+.formulario span {
+    display: block;
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-bottom: 24px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Organiza os itens do formulário um embaixo do outro */
+#meuFormulario {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Rótulos dos campos (Nome, Email, etc.) */
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+/* Caixinhas de digitação */
+input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* Efeito bonitinho quando a pessoa clica dentro do campo para digitar */
+input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Estilo base para os dois botões */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, border-color 0.2s;
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+/* Botão principal: Enviar */
+.enviar-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.enviar-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Botão secundário: Anônimo (mais discreto para não competir com o Enviar) */
+.anonimo-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #cbd5e1;
+}
+
+.anonimo-btn:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário - Feedback</title>
+    <link rel="shortcut icon" href="teste.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="formulario">
+        <h1>Feedback</h1>
+        <span>Envie-nos o seu feedback para que melhoremos nosso site!</span>
+
+        <form id="meuFormulario">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required placeholder="Rafael">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX">
+
+            <label for="opiniao">Opinião sobre o site:</label>
+            <input type="text" id="opiniao" name="opiniao" required placeholder="Podem melhorar em...">
+            
+            <button type="submit" class="enviar-btn">Enviar</button>
+
+            <button type="button" onclick="anonimato()" class="anonimo-btn">Anônimo</button>
+        </form>
+    </div>
+</body>
+</html>

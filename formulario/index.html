@@ -3,32 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário - Feedback</title>
-    <link rel="shortcut icon" href="teste.png" type="image/x-icon">
+    <title>Alistamento Militar Brasileiro</title>
+    <link rel="shortcut icon" href="soldier.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
     <div class="formulario">
-        <h1>Feedback</h1>
-        <span>Envie-nos o seu feedback para que melhoremos nosso site!</span>
+        <header class="cabecalho-militar">
+            <span class="orgao">Ministério da Defesa • Forças Armadas</span>
+            <h1>Alistamento Militar</h1>
+            <p>Simulação de cadastro para o Serviço Militar Inicial (Atividade de Estudo)</p>
+        </header>
 
         <form id="meuFormulario">
-            <label for="nome">Nome:</label>
-            <input type="text" id="nome" name="nome" required placeholder="Rafael">
+            <!-- SEÇÃO 1: IDENTIFICAÇÃO PESSOAL -->
+            <fieldset>
+                <legend>1. Dados Pessoais</legend>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+                <div class="campo">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Ex: Rafael Oliveira Santos">
+                </div>
 
-            <label for="telefone">Telefone</label>
-            <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX">
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00">
+                    </div>
 
-            <label for="opiniao">Opinião sobre o site:</label>
-            <input type="text" id="opiniao" name="opiniao" required placeholder="Podem melhorar em...">
-            
-            <button type="submit" class="enviar-btn">Enviar</button>
+                    <div class="campo">
+                        <label for="rg">RG / Identidade:</label>
+                        <input type="text" id="rg" name="rg" required placeholder="00.000.000-0">
+                    </div>
+                </div>
 
-            <button type="button" onclick="anonimato()" class="anonimo-btn">Anônimo</button>
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="nascimento">Data de Nascimento:</label>
+                        <input type="date" id="nascimento" name="nascimento" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Selecione...</option>
+                            <option value="masculino">Masculino (Obrigatório aos 18 anos)</option>
+                            <option value="feminino">Feminino (Voluntário)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="estadoCivil">Estado Civil:</label>
+                        <select id="estadoCivil" name="estadoCivil" required>
+                            <option value="">Selecione...</option>
+                            <option value="solteiro">Solteiro(a)</option>
+                            <option value="casado">Casado(a)</option>
+                            <option value="divorciado">Divorciado(a)</option>
+                            <option value="viuvo">Viúvo(a)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nacionalidade">Nacionalidade:</label>
+                        <select id="nacionalidade" name="nacionalidade" required>
+                            <option value="">Selecione...</option>
+                            <option value="nato">Brasileiro Nato</option>
+                            <option value="naturalizado">Brasileiro Naturalizado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="naturalidade">Naturalidade (Cidade e Estado de nascimento):</label>
+                    <input type="text" id="naturalidade" name="naturalidade" required placeholder="Ex: Belo Horizonte - MG">
+                </div>
+            </fieldset>
+
+            <!-- SEÇÃO 2: FILIAÇÃO -->
+            <fieldset>
+                <legend>2. Filiação</legend>
+
+                <div class="campo">
+                    <label for="nomeMae">Nome Completo da Mãe:</label>
+                    <input type="text" id="nomeMae" name="nomeMae" required placeholder="Nome completo da mãe">
+                </div>
+
+                <div class="campo">
+                    <label for="nomePai">Nome Completo do Pai (ou "Não declarado"):</label>
+                    <input type="text" id="nomePai" name="nomePai" placeholder="Nome completo do pai">
+                </div>
+            </fieldset>
+
+            <!-- SEÇÃO 3: CONTATO E ENDEREÇO -->
+            <fieldset>
+                <legend>3. Contato e Residência</legend>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone / Celular:</label>
+                        <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX">
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="cep">CEP:</label>
+                        <input type="text" id="cep" name="cep" required placeholder="00000-000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="bairro">Bairro:</label>
+                        <input type="text" id="bairro" name="bairro" required placeholder="Seu bairro">
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="endereco">Logradouro (Rua / Avenida):</label>
+                        <input type="text" id="endereco" name="endereco" required placeholder="Ex: Av. Brasil">
+                    </div>
+
+                    <div class="campo">
+                        <label for="numero">Número:</label>
+                        <input type="text" id="numero" name="numero" required placeholder="Ex: 1500">
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="cidade">Cidade:</label>
+                        <input type="text" id="cidade" name="cidade" required placeholder="Sua cidade">
+                    </div>
+
+                    <div class="campo">
+                        <label for="uf">Estado (UF):</label>
+                        <select id="uf" name="uf" required>
+                            <option value="">Selecione...</option>
+                            <option value="AC">AC</option><option value="AL">AL</option>
+                            <option value="AP">AP</option><option value="AM">AM</option>
+                            <option value="BA">BA</option><option value="CE">CE</option>
+                            <option value="DF">DF</option><option value="ES">ES</option>
+                            <option value="GO">GO</option><option value="MA">MA</option>
+                            <option value="MT">MT</option><option value="MS">MS</option>
+                            <option value="MG">MG</option><option value="PA">PA</option>
+                            <option value="PB">PB</option><option value="PR">PR</option>
+                            <option value="PE">PE</option><option value="PI">PI</option>
+                            <option value="RJ">RJ</option><option value="RN">RN</option>
+                            <option value="RS">RS</option><option value="RO">RO</option>
+                            <option value="RR">RR</option><option value="SC">SC</option>
+                            <option value="SP">SP</option><option value="SE">SE</option>
+                            <option value="TO">TO</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SEÇÃO 4: ESCOLARIDADE E FORÇAS ARMADAS -->
+            <fieldset>
+                <legend>4. Escolaridade e Informações Militares</legend>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="escolaridade">Escolaridade:</label>
+                        <select id="escolaridade" name="escolaridade" required>
+                            <option value="">Selecione...</option>
+                            <option value="fundamental_incompleto">Ensino Fundamental Incompleto</option>
+                            <option value="fundamental_completo">Ensino Fundamental Completo</option>
+                            <option value="medio_incompleto">Ensino Médio Incompleto</option>
+                            <option value="medio_completo">Ensino Médio Completo</option>
+                            <option value="superior_incompleto">Ensino Superior Incompleto</option>
+                            <option value="superior_completo">Ensino Superior Completo</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="situacao">Situação Atual:</label>
+                        <select id="situacao" name="situacao" required>
+                            <option value="">Selecione...</option>
+                            <option value="estudando">Apenas Estudando</option>
+                            <option value="trabalhando">Apenas Trabalhando</option>
+                            <option value="ambos">Estudando e Trabalhando</option>
+                            <option value="nenhum">Não está estudando nem trabalhando</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="situacaoAlistamento">Modalidade de Alistamento:</label>
+                        <select id="situacaoAlistamento" name="situacaoAlistamento" required>
+                            <option value="">Selecione...</option>
+                            <option value="geral">Alistamento Geral</option>
+                            <option value="feminino">Segmento Feminino Voluntário</option>
+                            <option value="exterior">Residente no Exterior</option>
+                            <option value="pcd">Pessoa com Deficiência (Solicitação de Isenção)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="forca">Força Armada de Preferência:</label>
+                        <select id="forca" name="forca" required>
+                            <option value="">Selecione...</option>
+                            <option value="exercito">Exército Brasileiro</option>
+                            <option value="marinha">Marinha do Brasil</option>
+                            <option value="aeronautica">Força Aérea Brasileira (FAB)</option>
+                            <option value="indiferente">Sem preferência</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="desejaServir">Tem interesse em servir às Forças Armadas?</label>
+                    <select id="desejaServir" name="desejaServir" required>
+                        <option value="">Selecione...</option>
+                        <option value="sim">Sim, desejo servir</option>
+                        <option value="nao">Não, prefiro solicitar dispensa</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">Observações de Saúde ou Restrições (Opcional):</label>
+                    <textarea id="observacoes" name="observacoes" rows="3" placeholder="Informe caso possua alguma condição médica relevante..."></textarea>
+                </div>
+            </fieldset>
+
+            <!-- DECLARAÇÃO -->
+            <div class="campo-checkbox">
+                <input type="checkbox" id="declaracao" name="declaracao" value="aceito" required>
+                <label for="declaracao">
+                    Declaro que as informações preenchidas neste formulário fictício são apenas para fins de estudo acadêmico.
+                </label>
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="botoes">
+                <button type="submit" class="enviar-btn">Concluir Alistamento</button>
+                <button type="button" onclick="preencherExemplo()" class="teste-btn">Preencher Dados de Teste</button>
+            </div>
         </form>
     </div>
 </body>
